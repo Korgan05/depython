@@ -3,3 +3,7 @@ django-taggit>=3.0,<4.0
 markdown
 psycopg2-binary
 Pillow
+requests
+easy-thumbnails
+django-debug-toolbar<5.0
+redis

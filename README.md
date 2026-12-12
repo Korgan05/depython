@@ -39,6 +39,14 @@
   - Редактирование профиля (`UserEditForm`, `ProfileEditForm`) и уведомления через `django.contrib.messages`.
   - Кастомный бэкенд аутентификации по email (`EmailAuthBackend`) и валидация уникальности электронной почты.
 
+* **`lab5`** — Отслеживание действий пользователя (`bookmarks`):
+  - Система подписок между пользователями с промежуточной моделью `Contact` (`ManyToManyField` с `through=Contact`, `symmetrical=False`) и асинхронными действиями Follow/Unfollow через Fetch API.
+  - Приложение потока активности `actions` с обобщёнными отношениями (`ContentType` и `GenericForeignKey`) и защитой от дублей действий за последнюю минуту.
+  - Оптимизация запросов ленты активности на дашборде с помощью `select_related()` и `prefetch_related()`.
+  - Приложение `images` с миниатюрами `easy-thumbnails`, денормализацией поля `total_likes` через сигнал `m2m_changed` (`images/signals.py` + `ImagesConfig.ready()`).
+  - Панель отладки `Django Debug Toolbar` (просмотр SQL-запросов, шаблонов, сигналов и команда `debugsqlshell`).
+  - Подсчёт просмотров изображений (`INCR`) и рейтинг самых просматриваемых изображений (`ZINCRBY` / `ZRANGE`) на базе `Redis`.
+
 ---
 
 ## Установка и запуск
@@ -61,18 +69,19 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-4. Запуск социального сайта (Лаб 4):
+4. Запуск социального сайта (Лаб 4–5):
 ```bash
 cd bookmarks
 python manage.py migrate
 python manage.py runserver
 ```
 
-Основные адреса для Лаб 4:
-- Личный кабинет: `http://127.0.0.1:8000/account/`
+Основные адреса для Лаб 4–5:
+- Личный кабинет и поток активности: `http://127.0.0.1:8000/account/`
 - Вход: `http://127.0.0.1:8000/account/login/`
 - Регистрация: `http://127.0.0.1:8000/account/register/`
 - Редактирование профиля: `http://127.0.0.1:8000/account/edit/`
-- Смена пароля: `http://127.0.0.1:8000/account/password_change/`
-- Сброс пароля: `http://127.0.0.1:8000/account/password_reset/`
+- Пользователи и подписки: `http://127.0.0.1:8000/account/users/`
+- Закладки изображений: `http://127.0.0.1:8000/images/`
+- Рейтинг просмотров (Redis): `http://127.0.0.1:8000/images/ranking/`
 - Админка: `http://127.0.0.1:8000/admin/`

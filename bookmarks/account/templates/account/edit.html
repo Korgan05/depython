@@ -11,4 +11,14 @@
     {% csrf_token %}
     <p><input type="submit" value="Save changes"></p>
   </form>
+  {% if profile_form.instance.photo %}
+    <p>
+      Current photo:
+      <a href="{{ profile_form.instance.photo.url }}">{{ profile_form.instance.photo.name }}</a>
+    </p>
+  {% endif %}
+  <form action="{% url "clear_photo" %}" method="post">
+    {% csrf_token %}
+    <p><input type="submit" value="Clear" class="clear-button"></p>
+  </form>
 {% endblock %}

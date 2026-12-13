@@ -115,6 +115,10 @@ input[type=submit], a.button {
     padding:10px 20px;
     font-size:14px;
     text-transform:uppercase;
+    cursor:pointer;
+}
+input[type=submit].clear-button {
+    background:#cc0033;
 }
 .errorlist {
     color:#cc0033;

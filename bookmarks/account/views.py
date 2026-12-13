@@ -1,7 +1,8 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from .forms import (
     LoginForm,
@@ -98,3 +99,15 @@ def edit(request):
             'profile_form': profile_form
         }
     )
+
+
+@require_POST
+@login_required
+def clear_photo(request):
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    if profile.photo:
+        profile.photo.delete(save=True)
+        messages.success(request, 'Photo cleared successfully')
+    else:
+        messages.info(request, 'No photo to clear')
+    return redirect('edit')
